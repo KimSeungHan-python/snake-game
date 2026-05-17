@@ -1,0 +1,25 @@
+# Node.js
+node_modules/
+dist/
+.env
+
+# C++ Build
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+snake_server
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Gemini CLI / Temporary files
+.gemini/
+MEMORY.md

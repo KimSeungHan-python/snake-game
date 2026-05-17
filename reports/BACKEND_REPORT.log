@@ -1,0 +1,16 @@
+[2026-05-17] [Backend Specialist]
+- 트러블슈팅: "Write Error: Operation canceled" 오류 해결
+- 원인분석: 50ms 주기의 고속 전송 상황에서 비동기 쓰기 작업이 겹치며(Race Condition) 이전 작업이 취소되는 현상 확인
+- 조치내용: 
+  1. Session 클래스 내 std::deque를 활용한 **비동기 쓰기 큐(Write Queue)** 구현
+  2. 전송 중인 작업이 없을 때만 다음 작업을 실행하도록 순차적 전송 보장
+  3. 클라이언트 비정상 종료 시 세션을 즉시 해제하는 cleanup() 로직 추가
+- 결과: 네트워크 부하 상황에서도 패킷 전송의 안정성과 순서 보장 완료
+
+[2026-05-17] [Backend Specialist]
+- 먹이(Food) 시스템 고도화: FoodType enum 도입 (NORMAL, GOLDEN, GROWTH)
+- 게임 엔진 로직 업데이트: 
+  1. Head-to-Head 충돌 판정 (동시 사망) 및 타인 몸통 충돌 판정 구현
+  2. 먹이 타입별 점수/성장 수치 차등 적용
+- 실시간 리더보드 연동: 매 틱마다 상위 5인 점수 산출 및 브로드캐스트 패킷에 포함
+- 닉네임 시스템: C2S_LOGIN 패킷에서 닉네임 추출 및 게임 엔진 Snake 구조체에 등록
